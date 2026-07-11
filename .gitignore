@@ -1,0 +1,97 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Jupyter Notebook checkpoints & cache
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+.ipython/
+.jupyter/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+*.env
+
+# Google Cloud & BigQuery Service Account Credentials (NEVER COMMIT SECRETS)
+*.json
+credentials/
+service_account*.json
+gcp_keys/
+sa-key.json
+adc.json
+
+# Raw, Processed, and External Data Files (ignore large datasets, keep structure via .gitkeep & READMEs)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/README.md
+data/external/*
+!data/external/.gitkeep
+!data/external/README.md
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Looker Studio / Dashboard & Reports temporary export files
+dashboard/*.pdf
+dashboard/*.png
+!dashboard/README.md
+!dashboard/.gitkeep
+reports/*.pdf
+reports/*.pptx
+!reports/README.md
+!reports/.gitkeep
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+tmp/

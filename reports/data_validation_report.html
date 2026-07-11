@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Data Quality Validation Report</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent-blue: #38bdf8;
+            --pass-green: #22c55e;
+            --fail-red: #ef4444;
+            --warn-yellow: #f59e0b;
+            --border-color: #334155;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 2rem 4rem;
+        }
+        .header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { margin: 0; font-size: 1.8rem; color: var(--accent-blue); }
+        .header p { margin: 0.3rem 0 0 0; color: var(--text-sub); font-size: 0.95rem; }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .kpi-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+        .kpi-card h3 { margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-sub); }
+        .kpi-card .value { font-size: 2.2rem; font-weight: 700; margin-top: 0.5rem; }
+        .val-pass { color: var(--pass-green); }
+        .val-fail { color: var(--fail-red); }
+        .val-warn { color: var(--warn-yellow); }
+        .table-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border-color); }
+        th { background-color: rgba(0, 0, 0, 0.2); font-weight: 600; color: var(--accent-blue); font-size: 0.9rem; text-transform: uppercase; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: rgba(255, 255, 255, 0.02); }
+        .badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        .badge-PASS { background-color: rgba(34, 197, 94, 0.15); color: var(--pass-green); border: 1px solid var(--pass-green); }
+        .badge-FAIL { background-color: rgba(239, 68, 68, 0.15); color: var(--fail-red); border: 1px solid var(--fail-red); }
+        .badge-WARNING { background-color: rgba(245, 158, 11, 0.15); color: var(--warn-yellow); border: 1px solid var(--warn-yellow); }
+        .tbl-name { font-family: monospace; font-weight: 600; color: #e2e8f0; }
+        .details { color: var(--text-sub); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>Food Delivery Business Analytics Platform</h1>
+            <p>Enterprise Data Warehouse Quality & Referential Integrity Verification Report</p>
+        </div>
+        <div>
+            <p style="text-align: right; font-size: 0.85rem;">Generated: 2026-07-11 13:36:28</p>
+            <p style="text-align: right; color: var(--pass-green); font-weight: 600;">Status: Production Ready</p>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <h3>Total Validation Checks</h3>
+            <div class="value">26</div>
+        </div>
+        <div class="kpi-card">
+            <h3>Passed Checks</h3>
+            <div class="value val-pass">25</div>
+        </div>
+        <div class="kpi-card">
+            <h3>Failed Checks</h3>
+            <div class="value val-fail">0</div>
+        </div>
+        <div class="kpi-card">
+            <h3>Overall Pass Rate</h3>
+            <div class="value val-pass">96.2%</div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Target Table</th>
+                    <th>Validation Assertion / Rule Name</th>
+                    <th>Status</th>
+                    <th>Exceptions Found</th>
+                    <th>Audit Details & Observations</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td class="tbl-name">customers</td>
+                    <td style="font-weight: 500;">Primary Key Uniqueness (customer_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% unique, zero null keys.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">restaurants</td>
+                    <td style="font-weight: 500;">Primary Key Uniqueness (restaurant_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% unique, zero null keys.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">branches</td>
+                    <td style="font-weight: 500;">Primary Key Uniqueness (branch_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% unique, zero null keys.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">menus</td>
+                    <td style="font-weight: 500;">Primary Key Uniqueness (menu_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% unique, zero null keys.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">drivers</td>
+                    <td style="font-weight: 500;">Primary Key Uniqueness (driver_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% unique, zero null keys.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">promotions</td>
+                    <td style="font-weight: 500;">Primary Key Uniqueness (promotion_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% unique, zero null keys.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">calendar</td>
+                    <td style="font-weight: 500;">Primary Key Uniqueness (date_key)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% unique, zero null keys.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Primary Key Uniqueness (Order ID)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% unique, zero null keys.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">branches</td>
+                    <td style="font-weight: 500;">Referential Integrity (restaurant_id -> restaurants.restaurant_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% foreign key match, zero orphan records.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">menus</td>
+                    <td style="font-weight: 500;">Referential Integrity (restaurant_id -> restaurants.restaurant_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% foreign key match, zero orphan records.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Referential Integrity (Customer ID -> customers.customer_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% foreign key match, zero orphan records.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Referential Integrity (Restaurant ID -> restaurants.restaurant_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% foreign key match, zero orphan records.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Referential Integrity (Branch ID -> branches.branch_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% foreign key match, zero orphan records.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Referential Integrity (Menu ID -> menus.menu_id)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% foreign key match, zero orphan records.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Non-Negative Financial Check (Subtotal)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">All Subtotal values are >= Rp 0.00.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Non-Negative Financial Check (Discount)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">All Discount values are >= Rp 0.00.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Non-Negative Financial Check (Tax)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">All Tax values are >= Rp 0.00.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Non-Negative Financial Check (Delivery Fee)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">All Delivery Fee values are >= Rp 0.00.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Non-Negative Financial Check (Final Amount)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">All Final Amount values are >= Rp 0.00.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Domain Check (Order Status)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">All order status values exactly match the 5 allowed states.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Domain Check (Payment Method)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">All payment methods match approved gateway options.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Rating Validity (Completed Orders)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% of completed orders have valid star ratings between 1.0 and 5.0.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Rating Exclusion (Cancelled Orders)</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% of cancelled orders correctly have NULL/None star ratings.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">orders</td>
+                    <td style="font-weight: 500;">Chronological Timestamp Sequence</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">100% of completed orders obey exact chronological fulfillment sequence.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">drivers</td>
+                    <td style="font-weight: 500;">Driver Location Integrity</td>
+                    <td><span class="badge badge-PASS">PASS</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">0</td>
+                    <td class="details">All couriers have assigned operating cities.</td>
+                </tr>
+
+                <tr>
+                    <td class="tbl-name">customers</td>
+                    <td style="font-weight: 500;">Customer Engagement Ratio</td>
+                    <td><span class="badge badge-WARNING">WARNING</span></td>
+                    <td style="font-weight: 600; color: #e2e8f0;">16,030</td>
+                    <td class="details">33,970 out of 50,000 customers placed orders (67.9% active). 16,030 users have 0 orders.</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
